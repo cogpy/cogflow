@@ -79,11 +79,11 @@
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.65 0.2 250);
+  --primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.65 0.2 250);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --background: oklch(0.12 0 0);
   --foreground: oklch(0.85 0.005 65);
   --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.85 0.005 65);
@@ -171,7 +171,78 @@
     .container {
       padding-left: 2rem; /* 32px - desktop padding */
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1400px; /* Wider content for dashboard */
     }
   }
+}
+
+@layer utilities {
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, oklch(0.65 0.2 250) 0%, oklch(0.55 0.25 280) 100%);
+  }
+  
+  .gradient-card {
+    background: linear-gradient(180deg, oklch(0.2 0 0) 0%, oklch(0.15 0 0) 100%);
+  }
+  
+  /* Glass effect */
+  .glass {
+    background: oklch(0.15 0 0 / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.3 0 0 / 0.5);
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px oklch(0.65 0.2 250 / 0.3);
+  }
+  
+  .glow-success {
+    box-shadow: 0 0 20px oklch(0.7 0.15 160 / 0.3);
+  }
+  
+  /* Node styles for workflow editor */
+  .workflow-node {
+    @apply rounded-lg border border-border bg-card p-4 shadow-lg;
+    min-width: 200px;
+  }
+  
+  .workflow-node-selected {
+    @apply ring-2 ring-primary;
+  }
+  
+  .workflow-handle {
+    @apply w-3 h-3 rounded-full bg-primary border-2 border-background;
+  }
+}
+
+/* Animation keyframes */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px oklch(0.65 0.2 250 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.65 0.2 250 / 0.5);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.15 0 0);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0 0);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.4 0 0);
 }
